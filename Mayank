@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film Roll Calculator</title>
+<style>
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(135deg, #00b4db, #0083b0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .app-container {
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        text-align: center;
+    }o
+
+    h1 {
+        color: #0083b0;
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin: 8px 0;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.2s;
+    }
+
+    input:focus {
+        border-color: #00b4db;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0,180,219,0.3);
+    }
+
+    button {
+        width: 100%;
+        background: #0083b0;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #007099;
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #006400;
+    }
+
+    footer {
+        font-size: 13px;
+        color: #555;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>🎞️ Film Roll Weight</h1>
+
+        <input type="number" id="width" placeholder="Width (mm)">
+        <input type="number" id="length" placeholder="Length (m)">
+        <input type="number" step="0.01" id="density" placeholder="Density (g/cm³)">
+        <input type="number" id="thickness" placeholder="Thickness (microns)">
+
+        <button onclick="calculateWeight()">Calculate</button>
+
+        <div class="result" id="result">Net Weight: —</div>
+
+        <footer>Made by Saurabh Mishra ⚙️</footer>
+    </div>
+
+<script>
+    function calculateWeight() {
+        const width = parseFloat(document.getElementById("width").value);
+        const length = parseFloat(document.getElementById("length").value);
+        const density = parseFloat(document.getElementById("density").value);
+        const thickness = parseFloat(document.getElementById("thickness").value);
+
+        if (isNaN(width) || isNaN(length) || isNaN(density) || isNaN(thickness)) {
+            document.getElementById("result").innerHTML = "⚠️ Please fill all fields!";
+            return;
+        }
+
+        const netWeight = (width * length * density * thickness) / 1_000_000;
+        document.getElementById("result").innerHTML = `Net Weight: ${netWeight.toFixed(2)} kg`;
+    }
+</script>
+
+</body>
+</html>
